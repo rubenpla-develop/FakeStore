@@ -310,3 +310,33 @@ When multiple valid solutions exist, prefer:
 - Hidden behavior changes
 - Mixing presentation, domain, and data responsibilities
 - Fixing unrelated code while touching a file
+
+---
+
+## Android CLI
+
+Android CLI is integrated into this project as an agent-facing command-line tool for Android
+development workflows. The full documentation, including installed skills, supported commands,
+configuration, and usage per agent, is maintained in a separate file:
+
+- `ANDROID_CLI.md` — Android CLI integration guide
+
+No CI/CD changes are required at this time. The existing GitHub Actions workflows continue to
+use `./gradlew` directly.
+
+---
+
+## Agentic Workflow
+
+The project uses a Supervisor / Worker agentic setup defined in `opencode.json`:
+
+- `fakestore-master` (primary, default) coordinates the work, integrates changes, and owns
+  cross-cutting wiring (`app/`, `core-di/`, `feature-*/di/`, `core-coroutines/`).
+- `fakestore-domain`, `fakestore-data`, `fakestore-viewmodel`, `fakestore-ui`, `fakestore-tests`,
+  and `fakestore-review` are layer-scoped subagents with write access limited to their own paths.
+
+Commits are local only and require explicit developer approval. No agent may push, merge, amend
+commits, or force push. The full workflow, branching policy, and permission model are documented in:
+
+- `plan/agenticWorkflow/agentic_workflow_fakestore.md` — project workflow
+- `plan/agenticWorkflow/agentic_workflows_overview.md` — general concepts
