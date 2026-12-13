@@ -13,8 +13,8 @@ Official documentation: https://developer.android.com/tools/agents/android-cli
 
 ## Prerequisites
 
-- Android SDK is configured in `local.properties` (`sdk.dir` points to
-  `C:\Users\ruben\AppData\Local\Android\Sdk`).
+- Android SDK is configured in `local.properties` (`sdk.dir` points to the local SDK
+  installation). This file is machine-specific and is not tracked by git.
 - Android CLI is installed on the agent machine.
 
 ## Install the android-cli skill for the agent
@@ -35,10 +35,19 @@ You can create a `.androidrc` file to automatically apply flags on every `androi
 - **Windows:** `%USERPROFILE%\.androidrc`
 - **macOS/Linux:** `~/.androidrc`
 
-Example: set a default SDK path so you do not need to pass `--sdk` every time:
+Example: set a default SDK path so you do not need to pass `--sdk` every time.
+
+Windows (default installation path):
 
 ```bash
---sdk=C:\Users\ruben\AppData\Local\Android\Sdk
+--sdk=%LOCALAPPDATA%\Android\Sdk
+```
+
+macOS / Linux:
+
+```bash
+--sdk=$HOME/Library/Android/sdk
+--sdk=$HOME/Android/Sdk
 ```
 
 ## Key commands for this project
