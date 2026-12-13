@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-05-26T20:32:04.865637331Z",
-  "root": "/home/ruben/StudioProjects/FakeStore",
+  "generatedAt": "2026-12-11T10:16:03.6763299Z",
+  "root": "C:\\Users\\ruben\\Documents\\Repositories\\FakeStore",
   "files": [
     {
       "path": "app/src/main/java/com/rpla/fakestore/App.kt",
@@ -22,14 +22,13 @@
     {
       "path": "app/src/main/java/com/rpla/fakestore/MainActivity.kt",
       "language": "kotlin",
-      "lines": 122,
+      "lines": 119,
       "imports": [
         "android.os.Bundle",
         "androidx.activity.ComponentActivity",
         "androidx.activity.compose.setContent",
         "androidx.activity.enableEdgeToEdge",
         "androidx.annotation.StringRes",
-        "androidx.compose.foundation.layout.padding",
         "androidx.compose.material.icons.Icons",
         "androidx.compose.material.icons.filled.AccountBox",
         "androidx.compose.material.icons.filled.Favorite",
@@ -41,7 +40,6 @@
         "androidx.compose.material3.Text",
         "androidx.compose.runtime.Composable",
         "androidx.compose.runtime.getValue",
-        "androidx.compose.ui.Modifier",
         "androidx.compose.ui.graphics.vector.ImageVector",
         "androidx.compose.ui.res.stringResource",
         "androidx.compose.ui.tooling.preview.Preview",
@@ -60,12 +58,12 @@
         {
           "name": "MainActivity",
           "kind": "class",
-          "line": 36
+          "line": 34
         },
         {
           "name": "onCreate",
           "kind": "fun",
-          "line": 37,
+          "line": 35,
           "container": "MainActivity",
           "modifiers": [
             "override"
@@ -74,7 +72,7 @@
         {
           "name": "FakeStoreApp",
           "kind": "fun",
-          "line": 50,
+          "line": 48,
           "modifiers": [
             "private"
           ]
@@ -82,7 +80,7 @@
         {
           "name": "AppDestinations",
           "kind": "class",
-          "line": 106,
+          "line": 103,
           "modifiers": [
             "private",
             "enum"
@@ -91,7 +89,7 @@
         {
           "name": "Preview_FakeStoreApp",
           "kind": "fun",
-          "line": 118,
+          "line": 115,
           "modifiers": [
             "private"
           ]
@@ -531,10 +529,9 @@
     {
       "path": "core-di/src/main/java/com/rpla/fakestore/core/di/NetworkModule.kt",
       "language": "kotlin",
-      "lines": 81,
+      "lines": 79,
       "imports": [
         "android.content.Context",
-        "com.rpla.fakestore.core.network.retrofit.RetrofitInterceptor",
         "com.squareup.moshi.Moshi",
         "com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory",
         "dagger.Module",
@@ -555,37 +552,57 @@
         {
           "name": "NetworkModule",
           "kind": "object",
-          "line": 23
+          "line": 22
         },
         {
           "name": "providesCache",
           "kind": "fun",
-          "line": 29,
-          "container": "NetworkModule"
-        },
-        {
-          "name": "providesRetrofitInterceptor",
-          "kind": "fun",
-          "line": 39,
+          "line": 28,
           "container": "NetworkModule"
         },
         {
           "name": "providesOkHttpClient",
           "kind": "fun",
-          "line": 43,
+          "line": 38,
           "container": "NetworkModule"
+        },
+        {
+          "name": "loggingLevel",
+          "kind": "fun",
+          "line": 52,
+          "container": "NetworkModule",
+          "modifiers": [
+            "internal"
+          ]
         },
         {
           "name": "provideMoshi",
           "kind": "fun",
-          "line": 63,
+          "line": 61,
           "container": "NetworkModule"
         },
         {
           "name": "provideRetrofit",
           "kind": "fun",
-          "line": 71,
+          "line": 69,
           "container": "NetworkModule"
+        }
+      ]
+    },
+    {
+      "path": "core-di/src/test/java/com/rpla/fakestore/core/di/NetworkModuleTest.kt",
+      "language": "kotlin",
+      "lines": 17,
+      "imports": [
+        "okhttp3.logging.HttpLoggingInterceptor",
+        "org.junit.jupiter.api.Assertions.assertEquals",
+        "org.junit.jupiter.api.Test"
+      ],
+      "symbols": [
+        {
+          "name": "NetworkModuleTest",
+          "kind": "class",
+          "line": 7
         }
       ]
     },
@@ -995,31 +1012,6 @@
       ]
     },
     {
-      "path": "core-network/src/main/java/com/rpla/fakestore/core/network/retrofit/RetrofitInterceptor.kt",
-      "language": "kotlin",
-      "lines": 16,
-      "imports": [
-        "okhttp3.Interceptor",
-        "okhttp3.Response"
-      ],
-      "symbols": [
-        {
-          "name": "RetrofitInterceptor",
-          "kind": "class",
-          "line": 6
-        },
-        {
-          "name": "intercept",
-          "kind": "fun",
-          "line": 7,
-          "container": "RetrofitInterceptor",
-          "modifiers": [
-            "override"
-          ]
-        }
-      ]
-    },
-    {
       "path": "core-network/src/main/java/com/rpla/fakestore/core/network/retrofit/SafeApiCall.kt",
       "language": "kotlin",
       "lines": 30,
@@ -1393,17 +1385,20 @@
     {
       "path": "feature-favorites/src/main/java/com/rpla/fakestore/feature/favorites/ui/view/FavoritesList.kt",
       "language": "kotlin",
-      "lines": 99,
+      "lines": 124,
       "imports": [
         "androidx.compose.foundation.layout.Box",
         "androidx.compose.foundation.layout.PaddingValues",
         "androidx.compose.foundation.layout.fillMaxSize",
         "androidx.compose.foundation.layout.padding",
         "androidx.compose.material3.MaterialTheme",
+        "androidx.compose.material3.SnackbarHost",
+        "androidx.compose.material3.SnackbarHostState",
         "androidx.compose.material3.Text",
         "androidx.compose.runtime.Composable",
         "androidx.compose.runtime.LaunchedEffect",
         "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.remember",
         "androidx.compose.ui.Alignment",
         "androidx.compose.ui.Modifier",
         "androidx.compose.ui.res.stringResource",
@@ -1415,18 +1410,19 @@
         "com.rpla.fakestore.feature.favorites.R",
         "com.rpla.fakestore.feature.favorites.ui.viewmodel.FavoritesListIntent",
         "com.rpla.fakestore.feature.favorites.ui.viewmodel.FavoritesListState",
+        "com.rpla.fakestore.feature.favorites.ui.viewmodel.FavoritesListUiEvent",
         "com.rpla.fakestore.feature.favorites.ui.viewmodel.FavoritesListViewModel"
       ],
       "symbols": [
         {
           "name": "FavoritesRoute",
           "kind": "fun",
-          "line": 26
+          "line": 30
         },
         {
           "name": "FavoritesList",
           "kind": "fun",
-          "line": 44
+          "line": 69
         }
       ]
     },
@@ -1558,9 +1554,34 @@
       ]
     },
     {
+      "path": "feature-favorites/src/main/java/com/rpla/fakestore/feature/favorites/ui/viewmodel/FavoritesListUiEvent.kt",
+      "language": "kotlin",
+      "lines": 5,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "FavoritesListUiEvent",
+          "kind": "interface",
+          "line": 3,
+          "modifiers": [
+            "sealed"
+          ]
+        },
+        {
+          "name": "ShowRemoveFavoriteError",
+          "kind": "object",
+          "line": 4,
+          "container": "FavoritesListUiEvent",
+          "modifiers": [
+            "data"
+          ]
+        }
+      ]
+    },
+    {
       "path": "feature-favorites/src/main/java/com/rpla/fakestore/feature/favorites/ui/viewmodel/FavoritesListViewModel.kt",
       "language": "kotlin",
-      "lines": 69,
+      "lines": 77,
       "imports": [
         "androidx.lifecycle.viewModelScope",
         "com.rpla.fakestore.core.coroutines.dispatcher.IODispatcher",
@@ -1571,6 +1592,8 @@
         "dagger.hilt.android.lifecycle.HiltViewModel",
         "kotlinx.coroutines.CoroutineDispatcher",
         "kotlinx.coroutines.Job",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
         "kotlinx.coroutines.flow.catch",
         "kotlinx.coroutines.launch",
         "kotlinx.coroutines.withContext",
@@ -1580,12 +1603,12 @@
         {
           "name": "FavoritesListViewModel",
           "kind": "class",
-          "line": 18
+          "line": 20
         },
         {
           "name": "createInitialState",
           "kind": "fun",
-          "line": 27,
+          "line": 31,
           "modifiers": [
             "override"
           ]
@@ -1593,7 +1616,7 @@
         {
           "name": "mapIntentToAction",
           "kind": "fun",
-          "line": 29,
+          "line": 33,
           "modifiers": [
             "override"
           ]
@@ -1601,7 +1624,7 @@
         {
           "name": "handleAction",
           "kind": "fun",
-          "line": 35,
+          "line": 39,
           "modifiers": [
             "override"
           ]
@@ -1609,7 +1632,7 @@
         {
           "name": "observeFavorites",
           "kind": "fun",
-          "line": 42,
+          "line": 46,
           "modifiers": [
             "private"
           ]
@@ -1617,7 +1640,7 @@
         {
           "name": "removeFavorite",
           "kind": "fun",
-          "line": 60,
+          "line": 64,
           "modifiers": [
             "private"
           ]
@@ -1627,8 +1650,9 @@
     {
       "path": "feature-favorites/src/test/java/com/rpla/fakestore/feature/favorites/ui/viewmodel/FavoritesListViewModelTest.kt",
       "language": "kotlin",
-      "lines": 154,
+      "lines": 247,
       "imports": [
+        "com.rpla.fakestore.core.domain.entity.ErrorResult",
         "com.rpla.fakestore.core.domain.entity.ResultBundle",
         "com.rpla.fakestore.core.domain.usecase.favorites.ObserveFavoritesUseCase",
         "com.rpla.fakestore.core.domain.usecase.favorites.RemoveFavoriteUseCase",
@@ -1639,6 +1663,7 @@
         "io.mockk.coVerify",
         "io.mockk.every",
         "io.mockk.mockk",
+        "io.mockk.verify",
         "kotlinx.coroutines.Dispatchers",
         "kotlinx.coroutines.ExperimentalCoroutinesApi",
         "kotlinx.coroutines.flow.MutableSharedFlow",
@@ -1661,18 +1686,18 @@
         {
           "name": "FavoritesListViewModelTest",
           "kind": "class",
-          "line": 32
+          "line": 34
         },
         {
           "name": "setUp",
           "kind": "fun",
-          "line": 41,
+          "line": 43,
           "container": "FavoritesListViewModelTest"
         },
         {
           "name": "tearDown",
           "kind": "fun",
-          "line": 56,
+          "line": 58,
           "container": "FavoritesListViewModelTest"
         }
       ]
@@ -1903,7 +1928,7 @@
     {
       "path": "feature-products/src/main/java/com/rpla/fakestore/feature/products/ui/view/ProductsList.kt",
       "language": "kotlin",
-      "lines": 160,
+      "lines": 184,
       "imports": [
         "androidx.compose.foundation.layout.Box",
         "androidx.compose.foundation.layout.PaddingValues",
@@ -1911,10 +1936,13 @@
         "androidx.compose.foundation.layout.padding",
         "androidx.compose.material3.Button",
         "androidx.compose.material3.MaterialTheme",
+        "androidx.compose.material3.SnackbarHost",
+        "androidx.compose.material3.SnackbarHostState",
         "androidx.compose.material3.Text",
         "androidx.compose.runtime.Composable",
         "androidx.compose.runtime.LaunchedEffect",
         "androidx.compose.runtime.getValue",
+        "androidx.compose.runtime.remember",
         "androidx.compose.ui.Alignment",
         "androidx.compose.ui.Modifier",
         "androidx.compose.ui.res.stringResource",
@@ -1930,23 +1958,24 @@
         "com.rpla.fakestore.feature.products.R",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListIntent",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListState",
+        "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListUiEvent",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductsListViewModel"
       ],
       "symbols": [
         {
           "name": "ProductsRoute",
           "kind": "fun",
-          "line": 31
+          "line": 35
         },
         {
           "name": "ProductList",
           "kind": "fun",
-          "line": 52
+          "line": 76
         },
         {
           "name": "Preview_ProductList_Loading",
           "kind": "fun",
-          "line": 104,
+          "line": 128,
           "modifiers": [
             "private"
           ]
@@ -1954,7 +1983,7 @@
         {
           "name": "Preview_ProductList_Error",
           "kind": "fun",
-          "line": 117,
+          "line": 141,
           "modifiers": [
             "private"
           ]
@@ -1962,7 +1991,7 @@
         {
           "name": "Preview_ProductList_Content",
           "kind": "fun",
-          "line": 130,
+          "line": 154,
           "modifiers": [
             "private"
           ]
@@ -2097,9 +2126,34 @@
       ]
     },
     {
+      "path": "feature-products/src/main/java/com/rpla/fakestore/feature/products/ui/viewmodel/ProductListUiEvent.kt",
+      "language": "kotlin",
+      "lines": 5,
+      "imports": [],
+      "symbols": [
+        {
+          "name": "ProductListUiEvent",
+          "kind": "interface",
+          "line": 3,
+          "modifiers": [
+            "sealed"
+          ]
+        },
+        {
+          "name": "ShowFavoriteToggleError",
+          "kind": "object",
+          "line": 4,
+          "container": "ProductListUiEvent",
+          "modifiers": [
+            "data"
+          ]
+        }
+      ]
+    },
+    {
       "path": "feature-products/src/main/java/com/rpla/fakestore/feature/products/ui/viewmodel/ProductsListViewModel.kt",
       "language": "kotlin",
-      "lines": 165,
+      "lines": 169,
       "imports": [
         "androidx.lifecycle.viewModelScope",
         "com.rpla.fakestore.core.coroutines.dispatcher.IODispatcher",
@@ -2113,6 +2167,8 @@
         "dagger.hilt.android.lifecycle.HiltViewModel",
         "kotlinx.coroutines.CoroutineDispatcher",
         "kotlinx.coroutines.Job",
+        "kotlinx.coroutines.flow.MutableSharedFlow",
+        "kotlinx.coroutines.flow.asSharedFlow",
         "kotlinx.coroutines.flow.collectLatest",
         "kotlinx.coroutines.launch",
         "kotlinx.coroutines.withContext",
@@ -2122,12 +2178,12 @@
         {
           "name": "ProductsListViewModel",
           "kind": "class",
-          "line": 21
+          "line": 23
         },
         {
           "name": "createInitialState",
           "kind": "fun",
-          "line": 34,
+          "line": 38,
           "modifiers": [
             "override"
           ]
@@ -2135,7 +2191,7 @@
         {
           "name": "handleAction",
           "kind": "fun",
-          "line": 36,
+          "line": 40,
           "modifiers": [
             "override"
           ]
@@ -2143,7 +2199,7 @@
         {
           "name": "mapIntentToAction",
           "kind": "fun",
-          "line": 46,
+          "line": 50,
           "modifiers": [
             "override"
           ]
@@ -2151,7 +2207,7 @@
         {
           "name": "observeFavoriteIdsIfNeeded",
           "kind": "fun",
-          "line": 52,
+          "line": 56,
           "modifiers": [
             "private"
           ]
@@ -2159,7 +2215,7 @@
         {
           "name": "loadProducts",
           "kind": "fun",
-          "line": 65,
+          "line": 69,
           "modifiers": [
             "private"
           ]
@@ -2167,7 +2223,7 @@
         {
           "name": "toggleFavorite",
           "kind": "fun",
-          "line": 91,
+          "line": 95,
           "modifiers": [
             "private"
           ]
@@ -2175,7 +2231,7 @@
         {
           "name": "revertFavoriteUi",
           "kind": "fun",
-          "line": 135,
+          "line": 139,
           "modifiers": [
             "private"
           ]
@@ -2183,7 +2239,7 @@
         {
           "name": "refreshFavoriteFlagsInUi",
           "kind": "fun",
-          "line": 150,
+          "line": 154,
           "modifiers": [
             "private"
           ]
@@ -2397,7 +2453,7 @@
     {
       "path": "feature-products/src/test/java/com/rpla/fakestore/feature/products/viewmodel/ProductsListViewModelTest.kt",
       "language": "kotlin",
-      "lines": 246,
+      "lines": 325,
       "imports": [
         "com.rpla.fakestore.core.domain.entity.ErrorResult",
         "com.rpla.fakestore.core.domain.entity.ResultBundle",
@@ -2409,6 +2465,7 @@
         "com.rpla.fakestore.feature.products.fixtures.ProductFixtures.product4",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListIntent",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListState",
+        "com.rpla.fakestore.feature.products.ui.viewmodel.ProductListUiEvent",
         "com.rpla.fakestore.feature.products.ui.viewmodel.ProductsListViewModel",
         "io.kotest.matchers.shouldBe",
         "io.kotest.matchers.types.shouldBeInstanceOf",
@@ -2439,18 +2496,18 @@
         {
           "name": "ProductsListViewModelTest",
           "kind": "class",
-          "line": 40
+          "line": 41
         },
         {
           "name": "setUp",
           "kind": "fun",
-          "line": 50,
+          "line": 51,
           "container": "ProductsListViewModelTest"
         },
         {
           "name": "tearDown",
           "kind": "fun",
-          "line": 66,
+          "line": 67,
           "container": "ProductsListViewModelTest"
         }
       ]
@@ -3027,7 +3084,7 @@
     {
       "path": "feature-profile/src/test/java/com/rpla/fakestore/feature/profile/ui/viewmodel/ProfileViewModelTest.kt",
       "language": "kotlin",
-      "lines": 169,
+      "lines": 245,
       "imports": [
         "com.rpla.fakestore.core.domain.entity.ErrorResult",
         "com.rpla.fakestore.core.domain.entity.ResultBundle",
@@ -3042,6 +3099,7 @@
         "io.mockk.confirmVerified",
         "io.mockk.every",
         "io.mockk.mockk",
+        "io.mockk.verify",
         "kotlinx.coroutines.Dispatchers",
         "kotlinx.coroutines.ExperimentalCoroutinesApi",
         "kotlinx.coroutines.flow.MutableSharedFlow",
@@ -3063,18 +3121,18 @@
         {
           "name": "ProfileViewModelTest",
           "kind": "class",
-          "line": 34
+          "line": 35
         },
         {
           "name": "setUp",
           "kind": "fun",
-          "line": 44,
+          "line": 45,
           "container": "ProfileViewModelTest"
         },
         {
           "name": "tearDown",
           "kind": "fun",
-          "line": 61,
+          "line": 62,
           "container": "ProfileViewModelTest"
         }
       ]
