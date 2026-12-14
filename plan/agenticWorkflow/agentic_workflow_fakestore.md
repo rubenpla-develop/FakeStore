@@ -187,6 +187,20 @@ Key properties:
 - Each agent has a `steps` cap to avoid runaway loops: master 40, layer workers 25, review 15.
 - Config changes apply live; no restart is required.
 
+### Operational notes for the shell allowlist
+
+`shell` permissions compare the raw command string against each pattern, so anything that is not
+an allowlisted form is denied. In practice:
+
+- Every command in a chain is matched separately. A single non-allowlisted segment (for example
+  a trailing `echo` or `;`) denies the whole call. Pass **one allowlisted command per call** and
+  avoid `;`, `&&`, `|`, and PowerShell conditionals or loops.
+- Prefer the built-in `read`, `glob`, and `grep` tools over `Get-ChildItem`, `Get-Content`, or
+  `Select-String`: inspection commands are intentionally not in the allowlist.
+- `git add --dry-run <path>` is a safe way to confirm a path is stageable before committing.
+- If a command is denied, split it into allowlisted calls. Do not widen the permission set to work
+  around a denial.
+
 ---
 
 ## 7. Android CLI and MobiAI Integration
