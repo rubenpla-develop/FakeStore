@@ -6,9 +6,17 @@ desarrollo o se completa. El orden no es prioridad; cada entrada debería conver
 
 ## En curso
 
-- [ ] **Product Detail** — `feature/product-detail`, primera validación end-to-end del flujo
-      agéntico (domain → data → viewmodel → ui → tests → review). Ver
-      `docs/designs/` para el diseño aprobado.
+- _(nada en curso)_
+
+## Completadas
+
+- [x] **Product Detail** — `feature/product-detail`, primera validación end-to-end del flujo
+      agéntico (domain → data → viewmodel → ui → tests → review). Integrada en `develop` el
+      2026-12-15 con rebase and merge. Diseño:
+      `docs/designs/2026-12-14-product-detail-design.md`; plan y triaje de review:
+      `docs/plans/2026-12-14-product-detail.md`. Quedan abiertos los follow-ups de review
+      (guard de carga duplicada, revert con snapshot, descripción accesible del favorito,
+      buffer de eventos y tests de retry / toggle pendiente / observador).
 
 ## Pendientes
 
@@ -19,8 +27,8 @@ desarrollo o se completa. El orden no es prioridad; cada entrada debería conver
       categoría seleccionada) y UI con search bar + chips. Casi todo feature-local.
 - [ ] **Rating del producto**: la API ya devuelve `rating { rate, count }` y no está mapeado en
       `ProductDto` / `Product`. Requiere tocar `core-model` + `ProductMappers`.
-- [ ] **Detalle desde favoritos**: `FavoritesList` no navega a ninguna parte; cuando exista
-      Product Detail debería abrirlo igual que el listado.
+- [ ] **Detalle desde favoritos**: `FavoritesList` no navega a ninguna parte; Product Detail ya
+      existe, falta cablear `FavoritesList` a la ruta `products/{productId}` igual que el listado.
 
 ### Favoritos
 
