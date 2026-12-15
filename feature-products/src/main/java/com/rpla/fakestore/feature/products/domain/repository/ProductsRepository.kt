@@ -5,4 +5,6 @@ import com.rpla.fakestore.core.model.Product
 
 interface ProductsRepository {
     suspend fun getProducts(): ResultBundle<List<Product>>
+
+    suspend fun getProduct(id: Int): ResultBundle<Product>
 }

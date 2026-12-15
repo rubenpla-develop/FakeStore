@@ -15,17 +15,20 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.rpla.fakestore.core.ui.theme.FakeStoreTheme
 import com.rpla.fakestore.feature.favorites.ui.view.FavoritesRoute
+import com.rpla.fakestore.feature.products.ui.view.ProductDetailRoute
 import com.rpla.fakestore.feature.products.ui.view.ProductsRoute
 import com.rpla.fakestore.feature.profile.ui.view.ProfileRoute
 import dagger.hilt.android.AndroidEntryPoint
@@ -50,25 +53,28 @@ private fun FakeStoreApp() {
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+    val currentTabRoute = tabRouteOf(currentDestination?.route)
 
     Scaffold(
         bottomBar = {
             NavigationBar {
                 AppDestinations.entries.forEach { destination ->
-                    val selected =
-                        currentDestination
-                            ?.hierarchy
-                            ?.any { it.route == destination.route } == true
+                    val selected = currentTabRoute == destination.route
 
                     NavigationBarItem(
                         selected = selected,
                         onClick = {
-                            navController.navigate(destination.route) {
-                                popUpTo(navController.graph.startDestinationId) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
+                            when {
+                                selected -> navController.popBackStack(destination.route, inclusive = false)
+
+                                else ->
+                                    navController.navigate(destination.route) {
+                                        popUpTo(navController.graph.startDestinationId) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
                             }
                         },
                         icon = {
@@ -88,7 +94,28 @@ private fun FakeStoreApp() {
             startDestination = AppDestinations.PRODUCTS.route,
         ) {
             composable(AppDestinations.PRODUCTS.route) {
-                ProductsRoute(paddingValues = innerPadding)
+                ProductsRoute(
+                    paddingValues = innerPadding,
+                    onProductClick = { productId ->
+                        navController.navigate(productDetailRoute(productId))
+                    },
+                )
+            }
+            composable(
+                route = PRODUCT_DETAIL_ROUTE,
+                arguments = listOf(navArgument(PRODUCT_ID_ARG) { type = NavType.IntType }),
+            ) { backStackEntry ->
+                val productId = backStackEntry.arguments?.getInt(PRODUCT_ID_ARG)
+
+                if (productId == null) {
+                    LaunchedEffect(Unit) { navController.popBackStack() }
+                } else {
+                    ProductDetailRoute(
+                        productId = productId,
+                        onBack = { navController.popBackStack() },
+                        paddingValues = innerPadding,
+                    )
+                }
             }
             composable(AppDestinations.FAVORITES.route) {
                 FavoritesRoute(paddingValues = innerPadding)
@@ -99,6 +126,13 @@ private fun FakeStoreApp() {
         }
     }
 }
+
+private const val PRODUCT_DETAIL_ROUTE = "products/{productId}"
+private const val PRODUCT_ID_ARG = "productId"
+
+private fun productDetailRoute(productId: Int) = "products/$productId"
+
+private fun tabRouteOf(route: String?): String? = if (route == PRODUCT_DETAIL_ROUTE) AppDestinations.PRODUCTS.route else route
 
 private enum class AppDestinations(
     @StringRes val labelRes: Int,
