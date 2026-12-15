@@ -25,4 +25,14 @@ class ProductsRepositoryImpl
             } catch (t: Throwable) {
                 errorMapper.mapUnexpectedThrowableErrorResult(t)
             }
+
+        override suspend fun getProduct(id: Int): ResultBundle<Product> =
+            try {
+                val product = safeApiCall { productsService.getProduct(id) }
+                ResultBundle(data = product.toModel(), error = null)
+            } catch (e: RemoteException) {
+                errorMapper.mapRemoteErrorRecord(e)
+            } catch (t: Throwable) {
+                errorMapper.mapUnexpectedThrowableErrorResult(t)
+            }
     }

@@ -34,14 +34,18 @@ import com.rpla.fakestore.feature.products.ui.viewmodel.ProductsListViewModel
 @Composable
 fun ProductsRoute(
     paddingValues: PaddingValues,
+    onProductClick: (Int) -> Unit,
     viewModel: ProductsListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val favoriteToggleErrorMessage = stringResource(R.string.favorite_toggle_error)
 
+    // Avoid reloading (and losing grid scroll) when returning to this screen.
     LaunchedEffect(Unit) {
-        viewModel.dispatchIntent(ProductListIntent.ProductList)
+        if (viewModel.state.value is ProductListState.InitialState) {
+            viewModel.dispatchIntent(ProductListIntent.ProductList)
+        }
     }
 
     LaunchedEffect(viewModel, favoriteToggleErrorMessage) {
@@ -60,6 +64,7 @@ fun ProductsRoute(
             onFavoriteClicked = { id ->
                 viewModel.dispatchIntent(ProductListIntent.ToggleFavorite(id))
             },
+            onProductClick = onProductClick,
         )
 
         SnackbarHost(
@@ -78,6 +83,7 @@ fun ProductList(
     paddingValues: PaddingValues,
     onRetry: () -> Unit,
     onFavoriteClicked: (Int) -> Unit,
+    onProductClick: (Int) -> Unit,
 ) {
     when (uiState) {
         ProductListState.InitialState,
@@ -116,7 +122,7 @@ fun ProductList(
                 items = uiState.items,
                 modifier = Modifier.fillMaxSize(),
                 favoriteIconMode = FavoriteIconMode.Toggle,
-                onItemClick = {},
+                onItemClick = onProductClick,
                 onFavoriteClick = onFavoriteClicked,
             )
         }
@@ -132,6 +138,7 @@ private fun Preview_ProductList_Loading() {
             paddingValues = PaddingValues(0.dp),
             onRetry = {},
             onFavoriteClicked = { _ -> },
+            onProductClick = { _ -> },
         )
     }
 }
@@ -145,6 +152,7 @@ private fun Preview_ProductList_Error() {
             paddingValues = PaddingValues(0.dp),
             onRetry = {},
             onFavoriteClicked = { _ -> },
+            onProductClick = { _ -> },
         )
     }
 }
@@ -179,6 +187,7 @@ private fun Preview_ProductList_Content() {
             paddingValues = PaddingValues(0.dp),
             onRetry = {},
             onFavoriteClicked = { _ -> },
+            onProductClick = { _ -> },
         )
     }
 }

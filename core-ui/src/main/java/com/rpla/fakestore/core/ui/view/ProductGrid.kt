@@ -29,7 +29,7 @@ fun ProductGrid(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        items(items) { item ->
+        items(items, key = { it.id }) { item ->
             ProductItem(
                 product = item,
                 favoriteIconMode = favoriteIconMode,
