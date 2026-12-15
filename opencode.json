@@ -33,6 +33,9 @@
         { "action": "shell", "resource": "android build *", "effect": "allow" },
         { "action": "shell", "resource": "android install *", "effect": "allow" },
         { "action": "shell", "resource": "android run *", "effect": "allow" },
+        { "action": "shell", "resource": "android layout*", "effect": "allow" },
+        { "action": "shell", "resource": "android screen*", "effect": "allow" },
+        { "action": "shell", "resource": "android input*", "effect": "allow" },
         { "action": "shell", "resource": "cd *", "effect": "allow" },
         { "action": "shell", "resource": "git checkout -- *", "effect": "deny" },
         { "action": "shell", "resource": "git checkout * -- *", "effect": "deny" },
@@ -165,7 +168,7 @@
     "fakestore-review": {
       "description": "Reviews changes read-only for memory leaks, style, performance, and security risks with file:line findings.",
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free#high",
+      "model": "opencode/flint-v1.1-free",
       "steps": 15,
       "system": "You review Android code changes for memory leaks, style guide violations, performance issues, and security risks. You return a list of findings with severity (blocking / important / minor) and file:line references. You are read-only: do not modify code. You may run ./gradlew assembleDebug, ./gradlew lint, android analyze, and android signals to validate. Consult mobiai-review-code and mobiai-brain for project-specific expectations.",
       "permissions": [
