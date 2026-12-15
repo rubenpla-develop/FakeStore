@@ -97,7 +97,7 @@ same way `ProductsListViewModel` imports `toUiListItem`).
 |---|---|
 | `feature-products/.../ui/viewmodel/ProductDetailState.kt` | `InitialState`, `LoadingState`, `ProductDetailData(val ui: ProductDetailUi)`, `ErrorState(val message: String)`. |
 | `feature-products/.../ui/viewmodel/ProductDetailIntent.kt` | `LoadProduct(productId: Int)`, `ToggleFavorite`. |
-| `feature-products/.../ui/viewmodel/ProductDetailAction.kt` | `LoadProduct(productId: Int)`, `ToggleFavorite(productId: Int)`. |
+| `feature-products/.../ui/viewmodel/ProductDetailAction.kt` | `LoadProduct(productId: Int)`, `data object ToggleFavorite` (the ViewModel already holds the loaded product, so the action needs no id). |
 | `feature-products/.../ui/viewmodel/ProductDetailUiEvent.kt` | `ShowFavoriteToggleError`. |
 | `feature-products/.../ui/viewmodel/ProductDetailViewModel.kt` | `@HiltViewModel`, `BaseViewModel<ProductDetailIntent, ProductDetailAction, ProductDetailState>`. |
 
@@ -148,8 +148,10 @@ fun ProductDetailScreen(
   `Modifier.verticalScroll` content area, so long descriptions do not clip. No nested `Scaffold`:
   the outer `MainActivity` `Scaffold` already owns the bottom bar and window insets, so the
   `TopAppBar` must not apply them a second time.
-- Content: large `SubcomposeAsyncImage` (Coil, crossfade, loading/error placeholders like
-  `ProductItem`), title, favorite `IconButton`, price, category chip, description.
+- Content: large `ProductImage` (new reusable component in `core-ui/view` that wraps Coil
+  `SubcomposeAsyncImage` with crossfade and loading/error placeholders), title, favorite
+  `IconButton`, price, category chip, description. The screen must not import Coil directly:
+  `:core-ui` declares it as `implementation`, not `api`.
 - Preview functions for loading, content and error, following `ProductsList.kt`.
 - Accessibility: `contentDescription` for image and favorite, ≥48 dp touch target, dynamic type
   via `MaterialTheme.typography`.
@@ -180,8 +182,17 @@ Previews pass `{}`. This replaces the current empty lambda at line 119.
 - Pass `onProductClick = { id -> navController.navigate(productDetailRoute(id)) }` to
   `ProductsRoute`; pass `onBack = { navController.popBackStack() }` to `ProductDetailRoute`.
 - The `NavigationBar` stays visible on the detail screen: `AppDestinations` keeps covering only
-  the three tabs, and no `Scaffold` restructuring is needed. Tapping the Products tab while on
-  detail returns to the grid through the existing `popUpTo(startDestination)` behavior.
+  the three tabs, and no `Scaffold` restructuring is needed.
+- Because `products/{productId}` is a sibling of `products`, the detail destination is mapped back
+  to the Products tab with `tabRouteOf()`: the tab stays highlighted while the detail is open, and
+  tapping the already-selected tab pops the nested stack back to that tab's root
+  (`popBackStack(route, inclusive = false)`). Switching to another tab keeps the existing
+  `popUpTo(start) { saveState }` + `restoreState` behaviour, so each tab restores its own stack
+  (returning to Products reopens the detail).
+- Returning to the grid must not reset its scroll. `ProductsRoute` only dispatches
+  `ProductListIntent.ProductList` while the state is `ProductListState.InitialState`; otherwise the
+  unconditional `LoadingState` would dispose the grid and drop the `LazyGridState` scroll position
+  (this also affected tab switches before the feature).
 
 No DI changes: `ProductsService` is already provided in `ProductsModule`, the new use case and
 the new ViewModel are constructor-injected with `@Inject` / `@HiltViewModel`.
@@ -204,7 +215,7 @@ Unit tests only (JUnit 5 + MockK + kotest, matching the existing suites):
 | Test | Location | Cases |
 |---|---|---|
 | `GetProductDetailUseCaseTest` | `feature-products/src/test/.../usecase/` | data returned unchanged; error returned unchanged; repository called once with the request id. |
-| `ProductsRepositoryImplTest` (extend) | `feature-products/src/test/.../data/` | `getProduct` success maps DTO → `Product`; `RemoteException` → mapped `ErrorResult`; unexpected `Throwable` → `GenericError`. |
+| `ProductsRepositoryImplTest` (extend) | `feature-products/src/test/.../data/` | `getProduct` success maps DTO → `Product`; `RemoteException` (404) → `ClientError`; unknown host → `NetworkError`. |
 | `ProductDetailViewModelTest` | `feature-products/src/test/.../viewmodel/` | load success → `ProductDetailData`; load error → `ErrorState`; favorite ids override `isFavorite`; toggle success keeps the flip; toggle failure reverts and emits `ShowFavoriteToggleError`. |
 | `ProductDetailUiMapperTest` | `feature-products/src/test/.../mapper/` | price formatting, favorite override, field mapping. |
 
