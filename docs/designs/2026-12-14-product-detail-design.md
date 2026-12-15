@@ -1,7 +1,7 @@
 # Product Detail — Design
 
 - **Date:** 2026-12-14
-- **Status:** approved (pending spec review)
+- **Status:** implemented — merged into `develop` on 2026-12-15 (rebase and merge)
 - **Branch:** `feature/product-detail` (from `develop`)
 - **Modules touched:** `feature-products`, `core-ui`, `app`
 

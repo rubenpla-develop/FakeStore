@@ -12,6 +12,9 @@
 
 **Spec:** `docs/designs/2026-12-14-product-detail-design.md`
 
+**Status:** implemented — merged into `develop` on 2026-12-15 (rebase and merge). All tasks were
+executed; the follow-ups listed in the review triage remain open.
+
 ---
 
 ## How this plan adapts TDD to the agent permission model
