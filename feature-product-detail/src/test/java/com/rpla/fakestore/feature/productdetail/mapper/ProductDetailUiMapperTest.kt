@@ -1,8 +1,8 @@
-package com.rpla.fakestore.feature.products.mapper
+package com.rpla.fakestore.feature.productdetail.mapper
 
-import com.rpla.fakestore.feature.products.fixtures.ProductFixtures.product1
-import com.rpla.fakestore.feature.products.fixtures.ProductFixtures.product4
-import com.rpla.fakestore.feature.products.ui.mapper.toProductDetailUi
+import com.rpla.fakestore.feature.productdetail.fixtures.ProductFixtures.product1
+import com.rpla.fakestore.feature.productdetail.fixtures.ProductFixtures.product4
+import com.rpla.fakestore.feature.productdetail.ui.mapper.toProductDetailUi
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 

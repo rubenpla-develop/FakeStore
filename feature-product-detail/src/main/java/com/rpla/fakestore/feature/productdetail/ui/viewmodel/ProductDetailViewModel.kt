@@ -1,4 +1,4 @@
-package com.rpla.fakestore.feature.products.ui.viewmodel
+package com.rpla.fakestore.feature.productdetail.ui.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.rpla.fakestore.core.coroutines.dispatcher.IODispatcher
@@ -6,9 +6,9 @@ import com.rpla.fakestore.core.domain.usecase.favorites.ObserveFavoriteIdsUseCas
 import com.rpla.fakestore.core.domain.usecase.favorites.ToggleFavoriteUseCase
 import com.rpla.fakestore.core.model.Product
 import com.rpla.fakestore.core.ui.view.viewmodel.BaseViewModel
-import com.rpla.fakestore.feature.products.domain.GetProductDetailRequest
-import com.rpla.fakestore.feature.products.domain.usecase.GetProductDetailUseCase
-import com.rpla.fakestore.feature.products.ui.mapper.toProductDetailUi
+import com.rpla.fakestore.feature.productdetail.domain.GetProductDetailRequest
+import com.rpla.fakestore.feature.productdetail.domain.usecase.GetProductDetailUseCase
+import com.rpla.fakestore.feature.productdetail.ui.mapper.toProductDetailUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Job
