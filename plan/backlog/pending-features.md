@@ -27,8 +27,11 @@ desarrollo o se completa. El orden no es prioridad; cada entrada debería conver
       categoría seleccionada) y UI con search bar + chips. Casi todo feature-local.
 - [ ] **Rating del producto**: la API ya devuelve `rating { rate, count }` y no está mapeado en
       `ProductDto` / `Product`. Requiere tocar `core-model` + `ProductMappers`.
-- [ ] **Detalle desde favoritos**: `FavoritesList` no navega a ninguna parte; Product Detail ya
-      existe, falta cablear `FavoritesList` a la ruta `products/{productId}` igual que el listado.
+- [ ] **Detalle desde favoritos**: `FavoritesList` no navega a ninguna parte. Product Detail ya
+      vive en su propio módulo `:feature-product-detail` (extraído en la rama
+      `core/product-detail-module`); falta cablear `FavoritesList` a la ruta
+      `products/{productId}` igual que el listado (step 2, rama
+      `feature/favorites-product-detail`).
 
 ### Favoritos
 
