@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="action_back">Back</string>
     <string name="action_retry">Retry</string>
     <string name="favorite_toggle_error">Could not update favorite. Try again.</string>
-    <string name="product_detail_title">Product detail</string>
-    <string name="product_detail_description_label">Description</string>
-    <string name="product_detail_error">Could not load this product.</string>
-    <string name="content_description_product_image">Product image</string>
-    <string name="content_description_product_favorite">Toggle favorite</string>
 </resources>

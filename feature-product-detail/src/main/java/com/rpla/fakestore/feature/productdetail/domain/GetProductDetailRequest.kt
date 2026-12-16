@@ -1,4 +1,4 @@
-package com.rpla.fakestore.feature.products.domain
+package com.rpla.fakestore.feature.productdetail.domain
 
 class GetProductDetailRequest(
     val productId: Int,

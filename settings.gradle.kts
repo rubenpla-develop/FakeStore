@@ -42,6 +42,7 @@ include(":core-data")
 include(":core-di")
 include(":core-coroutines")
 
+include(":feature-product-detail")
 include(":feature-products")
 include(":feature-favorites")
 include(":feature-profile")

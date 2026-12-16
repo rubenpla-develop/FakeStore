@@ -1,4 +1,4 @@
-package com.rpla.fakestore.feature.products.ui.mapper
+package com.rpla.fakestore.feature.productdetail.ui.mapper
 
 import com.rpla.fakestore.core.model.Product
 import com.rpla.fakestore.core.ui.model.ProductDetailUi
