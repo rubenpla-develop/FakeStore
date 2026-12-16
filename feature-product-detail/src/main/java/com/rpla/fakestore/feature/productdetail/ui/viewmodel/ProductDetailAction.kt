@@ -1,4 +1,4 @@
-package com.rpla.fakestore.feature.products.ui.viewmodel
+package com.rpla.fakestore.feature.productdetail.ui.viewmodel
 
 import com.rpla.fakestore.core.ui.view.viewmodel.ViewAction
 

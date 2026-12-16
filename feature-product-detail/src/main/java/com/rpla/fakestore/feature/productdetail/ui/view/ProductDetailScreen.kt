@@ -1,4 +1,4 @@
-package com.rpla.fakestore.feature.products.ui.view
+package com.rpla.fakestore.feature.productdetail.ui.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -54,11 +54,11 @@ import com.rpla.fakestore.core.ui.view.testtags.TestTags.PRODUCT_DETAIL_FAVORITE
 import com.rpla.fakestore.core.ui.view.testtags.TestTags.PRODUCT_DETAIL_IMAGE
 import com.rpla.fakestore.core.ui.view.testtags.TestTags.PRODUCT_DETAIL_PRICE
 import com.rpla.fakestore.core.ui.view.testtags.TestTags.PRODUCT_DETAIL_TITLE
-import com.rpla.fakestore.feature.products.R
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailIntent
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailState
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailUiEvent
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailViewModel
+import com.rpla.fakestore.feature.productdetail.R
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailIntent
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailState
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailUiEvent
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailViewModel
 
 @Composable
 fun ProductDetailRoute(

@@ -40,6 +40,7 @@ dependencies {
     implementation(project(":core-ui"))
     implementation(project(":core-di"))
 
+    implementation(project(":feature-product-detail"))
     implementation(project(":feature-products"))
     implementation(project(":feature-favorites"))
     implementation(project(":feature-profile"))

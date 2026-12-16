@@ -1,16 +1,16 @@
-package com.rpla.fakestore.feature.products.viewmodel
+package com.rpla.fakestore.feature.productdetail.viewmodel
 
 import com.rpla.fakestore.core.domain.entity.ErrorResult
 import com.rpla.fakestore.core.domain.entity.ResultBundle
 import com.rpla.fakestore.core.domain.usecase.favorites.ObserveFavoriteIdsUseCase
 import com.rpla.fakestore.core.domain.usecase.favorites.ToggleFavoriteUseCase
-import com.rpla.fakestore.feature.products.domain.GetProductDetailRequest
-import com.rpla.fakestore.feature.products.domain.usecase.GetProductDetailUseCase
-import com.rpla.fakestore.feature.products.fixtures.ProductFixtures.product1
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailIntent
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailState
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailUiEvent
-import com.rpla.fakestore.feature.products.ui.viewmodel.ProductDetailViewModel
+import com.rpla.fakestore.feature.productdetail.domain.GetProductDetailRequest
+import com.rpla.fakestore.feature.productdetail.domain.usecase.GetProductDetailUseCase
+import com.rpla.fakestore.feature.productdetail.fixtures.ProductFixtures.product1
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailIntent
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailState
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailUiEvent
+import com.rpla.fakestore.feature.productdetail.ui.viewmodel.ProductDetailViewModel
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
