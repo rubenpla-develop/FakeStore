@@ -16,8 +16,7 @@ import javax.inject.Singleton
 object ProductDetailModule {
     @Provides
     @Singleton
-    fun provideProductDetailService(retrofit: Retrofit): ProductDetailService =
-        retrofit.create(ProductDetailService::class.java)
+    fun provideProductDetailService(retrofit: Retrofit): ProductDetailService = retrofit.create(ProductDetailService::class.java)
 
     @Module
     @InstallIn(SingletonComponent::class)
