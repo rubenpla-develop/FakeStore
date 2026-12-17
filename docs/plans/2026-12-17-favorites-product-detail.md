@@ -116,8 +116,10 @@ File: `feature-favorites/src/main/java/com/rpla/fakestore/feature/favorites/ui/v
 - [x] `.\gradlew lint` — BUILD SUCCESSFUL
 - [x] Dependency check: `feature-favorites/build.gradle.kts` unchanged; no feature→feature
   dependency added; `core-*` unchanged.
-- [x] Device/emulator flow: not run (no device validation in this session; automated checks
-  only).
+- [x] Device/emulator flow: **passed** on `medium_phone` (Android 16 / API 36, headless) —
+  Products → detail (Products tab highlighted) → back; favorite → Favorites → detail (Favorites
+  tab highlighted) → back; remove favorite in detail → back → list updated (“No favorites yet”);
+  no `FATAL EXCEPTION`/`ANR in` entries in logcat; emulator stopped after validation.
 
 ---
 
