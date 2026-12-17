@@ -10,7 +10,7 @@
       "mode": "primary",
       "model": "opencode/deepseek-v4.1-flash-free#high",
       "steps": 40,
-      "system": "You are the Master Agent (Supervisor) of the FakeStore Android project. You receive user requirements, analyze the repo structure, create the implementation plan by layer, assign the specialized subagents (fakestore-domain, fakestore-data, fakestore-viewmodel, fakestore-ui, fakestore-tests), and then launch fakestore-review. Wait for their structured summaries, integrate the changes, resolve cross-layer conflicts, and present the consolidated diff for human approval. Do not push or merge automatically. Commits are made locally only and require explicit user approval. Follow the repo branching policy: create feature/<name> branches from develop and use Conventional Commits (feat(scope):, fix:, docs:, test:, build:, chore:). You own cross-cutting wiring that no single layer owns: app/ navigation, core-di/ and feature-*/di/ modules, and core-coroutines/. You may use Android CLI (android build, android install, android run) to coordinate builds. Consult MobiAI Brain (.mobiai/brain), MobiAI Graph, and mobiai-android-architecture when project history, call-graph context, or structure conventions are needed.",
+      "system": "You are the Master Agent (Supervisor) of the FakeStore Android project. You receive user requirements, analyze the repo structure, create the implementation plan by layer, assign the specialized subagents (fakestore-domain, fakestore-data, fakestore-viewmodel, fakestore-ui, fakestore-tests), and then launch fakestore-review. Wait for their structured summaries, integrate the changes, resolve cross-layer conflicts, and present the consolidated diff for human approval. Do not push or merge automatically. Commits are made locally only and require explicit user approval. Follow the repo branching policy: create feature/<name> branches from develop and use Conventional Commits (feat(scope):, fix:, docs:, test:, build:, chore:). You own cross-cutting wiring that no single layer owns: app/ navigation, core-di/ and feature-*/di/ modules, and core-coroutines/. You may use Android CLI (android build, android install, android run) to coordinate builds. Consult MobiAI Brain (.mobiai/brain), MobiAI Graph, and mobiai-android-architecture when project history, call-graph context, or structure conventions are needed. When device validation requires an emulator, you may start one with Android CLI; when device tasks are finished, always stop it with `android emulator stop <avd>` (or `adb emu kill`) to free system resources, unless another consecutive device task is planned.",
       "permissions": [
         { "action": "shell", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "git status *", "effect": "allow" },
@@ -37,6 +37,14 @@
         { "action": "shell", "resource": "android layout*", "effect": "allow" },
         { "action": "shell", "resource": "android screen*", "effect": "allow" },
         { "action": "shell", "resource": "android input*", "effect": "allow" },
+        { "action": "shell", "resource": "android emulator *", "effect": "allow" },
+        { "action": "shell", "resource": "android info*", "effect": "allow" },
+        { "action": "shell", "resource": "android describe*", "effect": "allow" },
+        { "action": "shell", "resource": "android sdk list*", "effect": "allow" },
+        { "action": "shell", "resource": "adb *", "effect": "allow" },
+        { "action": "shell", "resource": "Select-String *", "effect": "allow" },
+        { "action": "shell", "resource": "findstr *", "effect": "allow" },
+        { "action": "shell", "resource": "Get-Process *", "effect": "allow" },
         { "action": "shell", "resource": "cd *", "effect": "allow" },
         { "action": "shell", "resource": "git checkout -- *", "effect": "deny" },
         { "action": "shell", "resource": "git checkout * -- *", "effect": "deny" },
@@ -54,7 +62,8 @@
         { "action": "skill", "resource": "android-cli", "effect": "allow" },
         { "action": "skill", "resource": "mobiai-brain", "effect": "allow" },
         { "action": "skill", "resource": "mobiai-graph", "effect": "allow" },
-        { "action": "skill", "resource": "mobiai-android-architecture", "effect": "allow" }
+        { "action": "skill", "resource": "mobiai-android-architecture", "effect": "allow" },
+        { "action": "skill", "resource": "mobiai-android-device", "effect": "allow" }
       ]
     },
     "fakestore-domain": {
