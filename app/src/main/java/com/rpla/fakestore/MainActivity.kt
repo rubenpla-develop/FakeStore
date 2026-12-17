@@ -53,7 +53,11 @@ private fun FakeStoreApp() {
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
-    val currentTabRoute = tabRouteOf(currentDestination?.route)
+    val currentTabRoute =
+        tabRouteOf(
+            route = currentDestination?.route,
+            origin = navBackStackEntry?.arguments?.getString(FROM_ARG),
+        )
 
     Scaffold(
         bottomBar = {
@@ -103,7 +107,14 @@ private fun FakeStoreApp() {
             }
             composable(
                 route = PRODUCT_DETAIL_ROUTE,
-                arguments = listOf(navArgument(PRODUCT_ID_ARG) { type = NavType.IntType }),
+                arguments =
+                    listOf(
+                        navArgument(PRODUCT_ID_ARG) { type = NavType.IntType },
+                        navArgument(FROM_ARG) {
+                            type = NavType.StringType
+                            defaultValue = ProductDetailOrigin.PRODUCTS.value
+                        },
+                    ),
             ) { backStackEntry ->
                 val productId = backStackEntry.arguments?.getInt(PRODUCT_ID_ARG)
 
@@ -118,7 +129,12 @@ private fun FakeStoreApp() {
                 }
             }
             composable(AppDestinations.FAVORITES.route) {
-                FavoritesRoute(paddingValues = innerPadding)
+                FavoritesRoute(
+                    paddingValues = innerPadding,
+                    onProductClick = { productId ->
+                        navController.navigate(productDetailRoute(productId, ProductDetailOrigin.FAVORITES))
+                    },
+                )
             }
             composable(AppDestinations.PROFILE.route) {
                 ProfileRoute(paddingValues = innerPadding)
@@ -127,21 +143,14 @@ private fun FakeStoreApp() {
     }
 }
 
-private const val PRODUCT_DETAIL_ROUTE = "products/{productId}"
-private const val PRODUCT_ID_ARG = "productId"
-
-private fun productDetailRoute(productId: Int) = "products/$productId"
-
-private fun tabRouteOf(route: String?): String? = if (route == PRODUCT_DETAIL_ROUTE) AppDestinations.PRODUCTS.route else route
-
 private enum class AppDestinations(
     @StringRes val labelRes: Int,
     val icon: ImageVector,
     val route: String,
 ) {
-    PRODUCTS(R.string.nav_products, Icons.Default.Home, "products"),
-    FAVORITES(R.string.nav_favorites, Icons.Default.Favorite, "favorites"),
-    PROFILE(R.string.nav_profile, Icons.Default.AccountBox, "profile"),
+    PRODUCTS(R.string.nav_products, Icons.Default.Home, PRODUCTS_ROUTE),
+    FAVORITES(R.string.nav_favorites, Icons.Default.Favorite, FAVORITES_ROUTE),
+    PROFILE(R.string.nav_profile, Icons.Default.AccountBox, PROFILE_ROUTE),
 }
 
 @Preview(showBackground = true)
