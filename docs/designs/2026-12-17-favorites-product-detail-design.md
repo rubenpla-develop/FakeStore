@@ -149,5 +149,9 @@ No existing tests are modified.
 - `.\gradlew lint` — **BUILD SUCCESSFUL**
 - Dependency check: `feature-favorites/build.gradle.kts` unchanged; no `feature.products` or
   `feature.productdetail` imports inside `feature-favorites`.
-- Manual sanity flow: **not run** (no emulator/device validation performed in this session);
-  automated tests and build/lint only.
+- Manual sanity flow on emulator (`medium_phone`, Android 16 / API 36, headless) — **passed**:
+  - Products → detail keeps Products tab highlighted → back.
+  - Favorites → detail keeps Favorites tab highlighted → back.
+  - Favorite added in detail appears in Favorites list; favorite removed in detail updates the
+    Favorites list on back (“No favorites yet”).
+  - No `FATAL EXCEPTION` or `ANR in` entries in logcat; emulator stopped after validation.

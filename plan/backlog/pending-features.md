@@ -4,16 +4,15 @@ Checklist viva de trabajo pendiente en FakeStore. Se actualiza cuando una featur
 desarrollo o se completa. El orden no es prioridad; cada entrada debería convertirse en un
 `feature/<name>` con su propio diseño y plan.
 
-## En curso
-
-- [ ] **Favorites → Product Detail** — rama `feature/favorites-product-detail`: `FavoritesList`
-  navega al detalle existente con origen (`products/{productId}?from=favorites`) y el tab de
-  Favoritos queda resaltado. Implementado y validado (`test`, `spotlessCheck`,
-  `:app:assembleDebug`, `lint`); pendiente de aprobación de diff/commit local y merge. Diseño:
-  `docs/designs/2026-12-17-favorites-product-detail-design.md`; plan:
-  `docs/plans/2026-12-17-favorites-product-detail.md`.
-
 ## Completadas
+
+- [x] **Favorites → Product Detail** — rama `feature/favorites-product-detail`: `FavoritesList`
+      navega al detalle existente con origen (`products/{productId}?from=favorites`) y el tab de
+      Favoritos queda resaltado. Integrada en `develop` el 2026-12-17 (commits `6df2871` y
+      `6491ffa`). Validado (`test`, `spotlessCheck`, `:app:assembleDebug`, `lint` y flujo
+      completo en emulador `medium_phone`). Diseño:
+      `docs/designs/2026-12-17-favorites-product-detail-design.md`; plan:
+      `docs/plans/2026-12-17-favorites-product-detail.md`.
 
 - [x] **Product Detail** — `feature/product-detail`, primera validación end-to-end del flujo
       agéntico (domain → data → viewmodel → ui → tests → review). Integrada en `develop` el
