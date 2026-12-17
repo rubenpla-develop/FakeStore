@@ -324,6 +324,13 @@ configuration, and usage per agent, is maintained in a separate file:
 No CI/CD changes are required at this time. The existing GitHub Actions workflows continue to
 use `./gradlew` directly.
 
+### Emulator Lifecycle
+
+- Always stop any emulator started for device/review tasks once the task is finished
+  (`android emulator stop <avd>` or `adb emu kill`) to free host resources.
+- Keeping the emulator instance running between consecutive device tasks is allowed, but stop it
+  once no further device work is planned.
+
 ---
 
 ## Agentic Workflow
