@@ -29,6 +29,7 @@ import com.rpla.fakestore.feature.favorites.ui.viewmodel.FavoritesListViewModel
 @Composable
 fun FavoritesRoute(
     paddingValues: PaddingValues,
+    onProductClick: (Int) -> Unit,
     viewModel: FavoritesListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -53,6 +54,7 @@ fun FavoritesRoute(
             uiState = state,
             paddingValues = paddingValues,
             onUnpin = { id -> viewModel.dispatchIntent(FavoritesListIntent.RemoveFavorite(id)) },
+            onProductClick = onProductClick,
         )
 
         SnackbarHost(
@@ -70,6 +72,7 @@ fun FavoritesList(
     uiState: FavoritesListState,
     paddingValues: PaddingValues,
     onUnpin: (Int) -> Unit,
+    onProductClick: (Int) -> Unit,
 ) {
     when (uiState) {
         FavoritesListState.InitialState,
@@ -116,7 +119,7 @@ fun FavoritesList(
                 items = uiState.items,
                 modifier = Modifier.fillMaxSize(),
                 favoriteIconMode = FavoriteIconMode.RemoveOnly,
-                onItemClick = {},
+                onItemClick = onProductClick,
                 onFavoriteClick = onUnpin,
             )
         }
