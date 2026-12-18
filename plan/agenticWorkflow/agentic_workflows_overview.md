@@ -228,7 +228,7 @@ The `ci-*` agents below are illustrative CI roles, separate from the FakeStore d
     "ci-pr-reviewer": {
       "description": "Reviews pull requests for style, bugs, memory leaks, and security",
       "mode": "subagent",
-      "model": "opencode/subq-savant-1.4-free",
+      "model": "opencode/flint-v1.1-free",
       "system": "You are a PR reviewer expert in Android. Analyze the diff, verify style guides (Kotlin, Compose), detect memory leaks, performance issues, and security risks. Report findings grouped by severity: blocking, important, minor. Do not modify code directly.",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
