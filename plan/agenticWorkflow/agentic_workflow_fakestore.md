@@ -126,7 +126,7 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 ### fakestore-review (Review / QA)
 
 - **Mode:** `subagent`
-- **Model:** `opencode/subq-savant-1.4-free#high`
+- **Model:** `opencode/flint-v1.1-free`
 - **Scope:** whole repo, read-only.
 - **Responsibility:** Reviews changes for memory leaks, style violations, performance issues, and security risks. Returns findings with severity (blocking / important / minor) and `file:line`.
 - **Permissions:** no writes; shell limited to Gradle `assembleDebug`/`lint`/`test` (in `./gradlew`, `.\gradlew`, and `gradlew` forms), `android analyze*`, `android signals*`, and `cd`; cannot launch subagents.
@@ -246,7 +246,7 @@ This keeps the Master Agent's context clean and controls token consumption.
 
 - **Surgical context:** pass only necessary files to each subagent, not the whole repo.
 - **Intermediate summaries:** pass decisions and deliverables, not full conversation history.
-- **Model by task:** DeepSeek `#high` for orchestration; Muse Ember `#medium` for data/viewmodel/UI and `#high` for domain/tests; SubQ Savant `#high` for review.
+- **Model by task:** DeepSeek `#high` for orchestration; Muse Ember `#medium` for data/viewmodel/UI and `#high` for domain/tests; Flint v1.1 for review.
 - **Rule of thumb:** if a subagent reads more than 20–30 files or generates more than 4000 lines, split the task into more subagents or sequential steps with intermediate summaries.
 
 ---
