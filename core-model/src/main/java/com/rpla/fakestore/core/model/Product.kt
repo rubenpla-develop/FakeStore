@@ -1,6 +1,5 @@
 package com.rpla.fakestore.core.model
 
-
 data class Product(
     val id: Int,
     val title: String,
