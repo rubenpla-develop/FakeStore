@@ -1,6 +1,6 @@
 # GitHub MCP Integration — Evaluation and Adoption Plan
 
-**Status:** proposal validated in a simulated end-to-end cycle (pull request #46): PR creation, CI failure diagnosis from MCP data, failed-job re-run, fix-to-green cycle, and PR description update. Configuration is prepared in the working tree, pending approval and commit.
+**Status:** validated in a simulated end-to-end cycle (PRs #46 and #47; issue #48): PR creation, CI failure diagnosis from MCP data, failed-job re-run, fix-to-green cycle, PR description update, issue search/read/create, and PR-issue linkage via `Closes #48`. Configuration and docs are committed on `feature/github-mcp-evaluation` (PR #47), pending review and merge.
 **Scope:** GitHub Actions visibility, pull request lifecycle, and issue-based requirement tracking for the FakeStore agentic workflow.
 **Related:** `plan/agenticWorkflow/agentic_workflow_fakestore.md`, `plan/agenticWorkflow/agentic_workflows_overview.md`, `opencode.json`, `AGENTS.md`.
 
@@ -8,7 +8,7 @@
 
 ## 1. Current state
 
-- At evaluation start, the project `opencode.json` declared no `mcp` section: the repository itself provided no MCP server. The validated configuration is prepared in the working tree (pending commit).
+- At evaluation start, the project `opencode.json` declared no `mcp` section: the repository itself provided no MCP server. The validated configuration is on `feature/github-mcp-evaluation` (PR #47, pending review and merge).
 - The global OpenCode config declares a single, unrelated remote server (a job platform). GitHub MCP was connected only for this spike (remote server, see Section 3).
 - GitHub is used through git locally (`git status`/`diff`/`log`/`fetch`, branch creation, local `commit`) and through CI:
   - `.github/workflows/pr.yml` — validation only: `spotlessCheck`, `lintDebug`, `testDebugUnitTest`, `assembleDebug`, plus a `reports` artifact.
@@ -135,11 +135,11 @@ Tool names below are the remote server's actual tools exposed with `X-MCP-Toolse
 | Create review comments (inline, `file:line`) | `pull_request_review_write`, `add_comment_to_pending_review`, `add_reply_to_pull_request_comment` — not exercised in the simulated cycle | Publish `fakestore-review` findings where they are read | approval |
 | Re-run an existing validation run (`pr.yml`) or its failed jobs | `actions_run_trigger` methods `rerun_failed_jobs` (verified: `201`, `run_attempt` 1→2, `run_number` unchanged) or `rerun_workflow_run` (untested); never `run_workflow`, `cancel_workflow_run`, `delete_workflow_run_logs` | Confirm or clear a CI failure without a local re-run | approval; validation runs only; PAT Actions: Read and write |
 | Read run status and report failure cause | `actions_list`, `actions_get`, `get_job_logs`, `pull_request_read` (`get_check_runs`) | GitHub-native notification; bounded in-session polling for immediate feedback | none (read) |
-| Create issues (backfill ones created already closed) | `issue_write` (`create`) | Issues-first workflow, backfill | approval |
-| Read issues | `issue_read`, `list_issues`, `search_issues`, `get_label` | Requirement source for the master | none |
+| Create issues (including backfill ones created already closed) | `issue_write` (`create`) — verified on issue #48 (created open; labels, milestone and assignee not set) | Issues-first workflow, backfill | approval |
+| Read issues | `issue_read`, `list_issues`, `search_issues`, `get_label` — verified: `search_issues` duplicate check (`total_count: 0`), `issue_read` (`get`) | Requirement source for the master | none |
 | Dependabot, code scanning, secret scanning alerts | toolsets `dependabot`, `code_security`, `secret_protection` — not enabled/tested | Security signal for `fakestore-review` | none |
 
-Exercised in the simulated cycle: workflow-run/job/step reads, job logs, `get_check_runs`, PR creation with reviewers, assignee via `issue_write` update, PR body update, failed-job re-run (`rerun_failed_jobs`), and run listing. Not exercised: artifact download, inline review comment writes, issue read/create, security alert toolsets, `rerun_workflow_run`.
+Exercised in the simulated cycle: workflow-run/job/step reads, job logs, `get_check_runs`, PR creation with reviewers, assignee via `issue_write` update, PR body update, failed-job re-run (`rerun_failed_jobs`), run listing, and issue search/read/create (issue #48). Not exercised: artifact download, inline review comment writes, security alert toolsets, `rerun_workflow_run`, and the full issues-first/backfill flow.
 
 ### Explicitly out of scope
 
@@ -212,6 +212,8 @@ Exercised in the simulated cycle: workflow-run/job/step reads, job logs, `get_ch
 - Labels: `type:feature` / `type:task` / `type:chore`, plus `layer:domain`, `layer:data`, `layer:viewmodel`, `layer:ui`, `layer:tests` when a layer is explicitly in scope.
 - Sub-issues per layer only when the feature spans three or more layers.
 - Branch naming stays `feature/<name>`; the issue number is referenced in the PR body, not in the branch name.
+
+**Status:** MCP issue tooling validated on issue #48 (`search_issues` duplicate check, `issue_write` create with the issue-model template, `issue_read` read-back); PR #47 links it with `Closes #48`. Labels, milestone, assignee, full issues-first adoption and closed-issue backfill remain pending.
 
 **Exit criteria:** every new task starts from an issue, and every delivered agentic feature has a closed issue referencing its commits.
 
@@ -318,7 +320,7 @@ Remaining:
 2. Final label taxonomy and whether milestones are used.
 3. Whether the optional `if: failure()` PR-comment step in `pr.yml` is wanted (CI modification, requires explicit approval).
 4. Whether to keep **Actions: Read and write** on the PAT for re-runs, or drop re-runs and keep Actions read-only.
-5. Which capabilities still untested in the spike should be exercised before full adoption: artifact download, inline review comments, issue read/create, security alert toolsets, `rerun_workflow_run`.
+5. Which capabilities still untested in the spike should be exercised before full adoption: artifact download, inline review comments, security alert toolsets, `rerun_workflow_run`, and the full issues-first/backfill cycle (issue MCP create/read validated on issue #48).
 
 ---
 
@@ -331,6 +333,7 @@ Validated in the simulated cycle unless noted.
 - [x] `fakestore-github` can re-run an existing `pr.yml` run or its failed jobs and report a persistent failure with its failing step and cause, without ever dispatching a workflow run (`rerun_failed_jobs` validated; `rerun_workflow_run` untested).
 - [ ] Review findings appear as inline PR comments with `file:line` and severity.
 - [ ] Human PR comments are ingested as requirements for the next iteration.
+- [x] Issue search/read/create tooling works: `search_issues` duplicate check, `issue_write` (`create`) and `issue_read` (`get`) verified on issue #48; PR #47 links it with `Closes #48`.
 - [ ] Every new task starts from an issue, and delivered agentic features have backfilled closed issues.
 - [x] Merge and branch-update tools are denied (`github_merge_pull_request`, `github_update_pull_request_branch`); the PAT has no contents write, secrets, workflows write or administration scopes. PR close, workflow dispatch and deploy re-runs share tools with allowed operations, so they remain prompt-level prohibitions backed by `ask` and human approval (see Section 3).
 
@@ -347,3 +350,5 @@ Validated in the simulated cycle unless noted.
 | Re-run | `actions_run_trigger` `rerun_failed_jobs` on run `50291596902` → `201`; attempt 2 failed identically (`run_attempt: 2`, same file/step), not a flake. |
 | Fix run | Run `50825668310` (commit `b55d64b`): `success`; `Spotless check`, `Lint Debug`, `Unit tests (Debug)` and `Assemble Debug APK` all `success`; `pull_request_read get_check_runs` → `validate` `success`. |
 | PR description | `update_pull_request` with `body` only updated PR #46 with validation evidence. PR #46 was left open for human review. |
+| Issue workflow | `search_issues` duplicate check returned 0 results; `issue_write` (`create`) opened issue #48 using the issue-model template; `issue_read` (`get`) confirmed title, open/Backlog state and body. No labels, milestone or assignee were set. |
+| PR-issue linkage | `update_pull_request` with `body` only appended `Closes #48` to PR #47, which tracks the same integration work on `feature/github-mcp-evaluation` → `develop`. |
