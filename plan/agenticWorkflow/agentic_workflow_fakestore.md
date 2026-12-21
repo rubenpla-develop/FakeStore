@@ -81,7 +81,7 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 - **Model:** `opencode/deepseek-v4.1-flash-free#high`
 - **Responsibility:** Receives requirements, plans implementation by layer, assigns subagents, integrates changes, resolves cross-layer conflicts, presents diff for approval, creates local commits.
 - **Owns cross-cutting wiring:** `app/`, `core-di/`, `feature-*/di/`, `core-coroutines/`.
-- **Permissions:** shell allowlist for local git (`status`/`diff`/`log`/`fetch`, branch creation and switching, branch listing, `add`, `commit`), `./gradlew*`, and `android build|install|run`. Destructive git forms (`git checkout -- *`, `git checkout * -- *`, `git switch --discard-changes *`, `git commit --amend*`, `git branch -D *`) are denied. May launch only the seven FakeStore subagents; cannot push or merge. GitHub MCP tools and MCP resource tools are denied for the master; all GitHub operations are delegated to `fakestore-github`.
+- **Permissions:** shell allowlist for local git (`status`/`diff`/`log`/`fetch`, branch creation and switching, branch listing, `add`, `commit`, and `rebase` only when explicitly requested), `./gradlew*`, and `android build|install|run`. Destructive git forms (`git checkout -- *`, `git checkout * -- *`, `git switch --discard-changes *`, `git commit --amend*`, `git branch -D *`) are denied. May launch only the seven FakeStore subagents; cannot push or merge. GitHub MCP tools and MCP resource tools are denied for the master; all GitHub operations are delegated to `fakestore-github`.
 
 ### fakestore-domain (Domain)
 

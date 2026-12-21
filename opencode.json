@@ -45,6 +45,7 @@
         { "action": "shell", "resource": "git add *", "effect": "allow" },
         { "action": "shell", "resource": "git rm *", "effect": "allow" },
         { "action": "shell", "resource": "git commit *", "effect": "allow" },
+        { "action": "shell", "resource": "git rebase *", "effect": "allow" },
         { "action": "shell", "resource": "./gradlew*", "effect": "allow" },
         { "action": "shell", "resource": ".\\gradlew*", "effect": "allow" },
         { "action": "shell", "resource": "gradlew*", "effect": "allow" },
