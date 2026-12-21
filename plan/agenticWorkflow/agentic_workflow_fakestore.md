@@ -9,7 +9,7 @@ This document defines the agentic workflow used for developing features in the F
 The workflow follows a **Supervisor / Worker** pattern:
 
 - **Master Agent (`fakestore-master`, primary):** coordinates the work, decomposes tasks into layers, assigns specialized subagents, integrates results, and presents a consolidated diff for human approval.
-- **Subagents (workers, `subagent` mode):** specialized agents responsible for a single layer (Domain, Data, ViewModel, UI, Tests, Review).
+- **Subagents (workers, `subagent` mode):** specialized agents responsible for a single layer (Domain, Data, ViewModel, UI, Tests, Review) plus GitHub operations (`fakestore-github`, the only agent with GitHub MCP tools).
 
 No code is pushed or merged automatically. All changes are committed locally only after explicit user approval.
 
@@ -81,7 +81,7 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 - **Model:** `opencode/deepseek-v4.1-flash-free#high`
 - **Responsibility:** Receives requirements, plans implementation by layer, assigns subagents, integrates changes, resolves cross-layer conflicts, presents diff for approval, creates local commits.
 - **Owns cross-cutting wiring:** `app/`, `core-di/`, `feature-*/di/`, `core-coroutines/`.
-- **Permissions:** shell allowlist for local git (`status`/`diff`/`log`/`fetch`, branch creation and switching, branch listing, `add`, `commit`), `./gradlew*`, and `android build|install|run`. Destructive git forms (`git checkout -- *`, `git checkout * -- *`, `git switch --discard-changes *`, `git commit --amend*`, `git branch -D *`) are denied. May launch only the six FakeStore subagents; cannot push or merge.
+- **Permissions:** shell allowlist for local git (`status`/`diff`/`log`/`fetch`, branch creation and switching, branch listing, `add`, `commit`), `./gradlew*`, and `android build|install|run`. Destructive git forms (`git checkout -- *`, `git checkout * -- *`, `git switch --discard-changes *`, `git commit --amend*`, `git branch -D *`) are denied. May launch only the seven FakeStore subagents; cannot push or merge. GitHub MCP tools and MCP resource tools are denied for the master; all GitHub operations are delegated to `fakestore-github`.
 
 ### fakestore-domain (Domain)
 
@@ -131,6 +131,15 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 - **Responsibility:** Reviews changes for memory leaks, style violations, performance issues, and security risks. Returns findings with severity (blocking / important / minor) and `file:line`.
 - **Permissions:** no writes; shell limited to Gradle `assembleDebug`/`lint`/`test` (in `./gradlew`, `.\gradlew`, and `gradlew` forms), `android analyze*`, `android signals*`, and `cd`; cannot launch subagents.
 
+### fakestore-github (GitHub Operations)
+
+- **Mode:** `subagent`
+- **Model:** `opencode/muse-ember-1.1-free#high`
+- **Scope:** GitHub via MCP only (Actions, pull requests, issues); no file edits, no shell, no subagents.
+- **Responsibility:** Executes all GitHub operations delegated by the master: reads CI run/job/step logs and PR status, creates PRs with title, body, reviewers and assignee, updates PR descriptions with validation evidence, reads issues, and re-runs only existing `pr.yml` runs or their failed jobs after approval. Never merges, closes PRs, pushes, dispatches workflows, re-runs `deploy-beta`, or accesses secrets.
+- **Permissions:** `edit`, `shell`, `subagent`, `github_*`, `opencode_list_mcp_resources` and `opencode_read_mcp_resource` denied by default; GitHub read tools `allow`; write tools `ask`; `github_merge_pull_request` and `github_update_pull_request_branch` `deny`.
+- **MCP integration details:** `plan/agenticWorkflow/github_mcp_evaluation.md`.
+
 ---
 
 ## 5. Execution Flow (End-to-End)
@@ -162,6 +171,8 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
    - Reviews commit, decides when to push and open PR / merge to develop
 ```
 
+After the local commit, the human decides when to push. All GitHub operations (CI status, PR creation/update, issues, re-runs) are delegated to `fakestore-github` after explicit approval; the master never calls GitHub MCP tools directly. See `github_mcp_evaluation.md` for the validated integration, permissions, and open items.
+
 ---
 
 ## 6. Permissions Model (OpenCode V2)
@@ -176,16 +187,17 @@ Permissions are an **ordered list** of `{ action, resource, effect }` rules. The
 | `skill` | Skill ID that may be loaded |
 | `external_directory` | Paths outside the active project location |
 | `read`, `glob`, `grep` | Local discovery tools |
+| `github_*` | GitHub MCP tool action (`<server>_<tool>`, e.g. `github_create_pull_request`) |
 
 Key properties:
 
-- The base policy allows everything, so each subagent starts by denying `edit`, `shell`, and `subagent` broadly, then re-allows only its scope.
+- The base policy allows everything, so each subagent starts by denying `edit`, `shell`, and `subagent` broadly, then re-allows only its scope. Every agent without GitHub duties also denies `github_*` and the MCP resource tools; only `fakestore-github` allows the GitHub MCP tools it needs.
 - A top-level `external_directory` rule set to `ask` keeps reads and edits outside the repository under explicit approval.
 - `shell` resources are raw command text; a pattern ending in ` *` also matches the command without arguments.
 - Path resources are normalized; `*` matches any characters including `/`.
 - Destructive git operations are denied after the allow rules, so the last match wins.
-- Each agent has a `steps` cap to avoid runaway loops: master 40, layer workers 25, review 15.
-- Config changes apply live; no restart is required.
+- Each agent has a `steps` cap to avoid runaway loops: master 40, layer workers 25, review 15, github 15.
+- Config changes apply live; no restart is required, except changes to an environment variable referenced by an MCP header (for example `{env:GITHUB_MCP_TOKEN}`), which is resolved at process start: restart the OpenCode processes when the token value changes.
 
 ### Operational notes for the shell allowlist
 
@@ -213,6 +225,7 @@ Android CLI is documented in `ANDROID_CLI.md`. The workflow uses it where it add
 | `fakestore-ui` | `android preview`, `android studio` |
 | `fakestore-tests` | `android emulator`, `android journeys`, `android profiler` |
 | `fakestore-review` | `android analyze`, `android signals` |
+| `fakestore-github` | — (no shell; GitHub MCP only) |
 
 MobiAI provides project-aware skills that agents load through the `skill` tool:
 
@@ -259,6 +272,7 @@ This keeps the Master Agent's context clean and controls token consumption.
 | `.opencode/commands/feature.md` | `/feature` command that starts the workflow with the Master Agent |
 | `plan/agenticWorkflow/agentic_workflow_fakestore.md` | This document: workflow definition for FakeStore |
 | `plan/agenticWorkflow/agentic_workflows_overview.md` | General agentic workflow concepts (reference) |
+| `plan/agenticWorkflow/github_mcp_evaluation.md` | GitHub MCP integration evaluation and adoption plan |
 | `ANDROID_CLI.md` | Android CLI integration guide |
 
 ---
