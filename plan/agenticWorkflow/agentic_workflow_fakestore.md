@@ -33,11 +33,12 @@ FakeStore's observed git conventions:
 
 **Rules applied by the Master Agent:**
 
-1. Create a `feature/<name>` branch from `develop` before any code changes.
-2. Use Conventional Commits: `feat(scope):`, `fix:`, `docs:`, `test:`, `build:`, `chore:`.
-3. Commit locally only; no `git push` or `git merge` without user approval (enforced by permissions).
-4. Keep diffs small and reviewable; do not include unrelated files.
-5. Optional squash + backup before integrating to `develop` (as historically done with `backup/*-before-squash-*` branches).
+1. Refine the requirement with the user and create a GitHub issue via `fakestore-github` before branching; reference it in the PR body with `Closes #<issue>`.
+2. Create a `feature/<name>` branch from `develop` before any code changes.
+3. Use Conventional Commits: `feat(scope):`, `fix:`, `docs:`, `test:`, `build:`, `chore:`.
+4. Commit locally only; no `git push` or `git merge` without user approval (enforced by permissions).
+5. Keep diffs small and reviewable; do not include unrelated files.
+6. Optional squash + backup before integrating to `develop` (as historically done with `backup/*-before-squash-*` branches).
 
 ---
 
@@ -136,7 +137,7 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 - **Mode:** `subagent`
 - **Model:** `opencode/muse-ember-1.1-free#high`
 - **Scope:** GitHub via MCP only (Actions, pull requests, issues); no file edits, no shell, no subagents.
-- **Responsibility:** Executes all GitHub operations delegated by the master: reads CI run/job/step logs and PR status, creates PRs with title, body, reviewers and assignee, updates PR descriptions with validation evidence, reads issues, and re-runs only existing `pr.yml` runs or their failed jobs after approval. Never merges, closes PRs, pushes, dispatches workflows, re-runs `deploy-beta`, or accesses secrets.
+- **Responsibility:** Executes all GitHub operations delegated by the master: creates issues from refined requirements using the issue template (Context, Scope by layer, Acceptance criteria, Validation and definition of done, Links), reads issues, reads CI run/job/step logs and PR status, creates PRs with title, body (including `Closes #<issue>` when an issue exists), reviewers and assignee, updates PR descriptions with validation evidence while preserving `Closes #<issue>`, and re-runs only existing `pr.yml` runs or their failed jobs after approval. Never merges, closes PRs or issues, pushes, dispatches workflows, re-runs `deploy-beta`, or accesses secrets. GitHub closes linked issues automatically via `Closes #<issue>` when the human merges the PR. Issues are created without labels, milestone or assignee unless the user explicitly requests them; taxonomy remains an open item in the evaluation doc.
 - **Permissions:** `edit`, `shell`, `subagent`, `github_*`, `opencode_list_mcp_resources` and `opencode_read_mcp_resource` denied by default; GitHub read tools `allow`; write tools `ask`; `github_merge_pull_request` and `github_update_pull_request_branch` `deny`.
 - **MCP integration details:** `plan/agenticWorkflow/github_mcp_evaluation.md`.
 
@@ -147,11 +148,16 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
 ```
 1. User request: "Add product detail screen"
 
-2. Master Agent:
+2. Refinement and issue:
+   - Master Agent refines requirements with the user
+   - Delegates issue creation to fakestore-github using the issue template (approval required)
+   - Issue becomes the requirement source; the PR will reference it with `Closes #<issue>`
+
+3. Master Agent:
    - Creates branch feature/product-detail from develop
    - Decomposes: Domain -> Data -> ViewModel -> UI -> Tests -> Review
 
-3. Subagents execute (sequential with handoffs; parallel where no strong dependency):
+4. Subagents execute (sequential with handoffs; parallel where no strong dependency):
    - fakestore-domain: Product model/use case/repository contract (core-model, core-domain, feature-*/domain)
    - fakestore-data: repository impl, remote data source, DTOs, mappers (core-data, core-network, feature-*/data)
    - fakestore-viewmodel: ProductViewModel, ProductListState/Intent/Action, StateFlow (feature-*/ui/viewmodel)
@@ -159,19 +165,19 @@ Tests live under `*/src/test/` and `*/src/androidTest/` of the relevant module.
    - fakestore-tests: ViewModel, Repository, use case, and UI tests (src/test)
    - Master Agent: wires DI (feature-*/di, core-di) and app navigation if needed
 
-4. fakestore-review:
+5. fakestore-review:
    - Verifies style, memory leaks, build with ./gradlew assembleDebug
    - Returns findings report
 
-5. Master Agent:
+6. Master Agent:
    - Presents consolidated diff to user for approval
    - If approved: git add + git commit (local only, no push)
 
-6. User:
+7. User:
    - Reviews commit, decides when to push and open PR / merge to develop
 ```
 
-After the local commit, the human decides when to push. All GitHub operations (CI status, PR creation/update, issues, re-runs) are delegated to `fakestore-github` after explicit approval; the master never calls GitHub MCP tools directly. See `github_mcp_evaluation.md` for the validated integration, permissions, and open items.
+After the local commit, the human decides when to push. All GitHub operations (CI status, PR creation/update, issue creation/read, re-runs) are delegated to `fakestore-github` after explicit approval; the master never calls GitHub MCP tools directly. PR bodies include `Closes #<issue>` so GitHub closes the linked issue automatically when the human merges the PR; the agent never closes issues directly. See `github_mcp_evaluation.md` for the validated integration, permissions, and open items.
 
 ---
 

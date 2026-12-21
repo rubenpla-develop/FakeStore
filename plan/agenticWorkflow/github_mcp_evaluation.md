@@ -213,7 +213,7 @@ Exercised in the simulated cycle: workflow-run/job/step reads, job logs, `get_ch
 - Sub-issues per layer only when the feature spans three or more layers.
 - Branch naming stays `feature/<name>`; the issue number is referenced in the PR body, not in the branch name.
 
-**Status:** MCP issue tooling validated on issue #48 (`search_issues` duplicate check, `issue_write` create with the issue-model template, `issue_read` read-back); PR #47 links it with `Closes #48`. Labels, milestone, assignee, full issues-first adoption and closed-issue backfill remain pending.
+**Status:** MCP issue tooling validated on issue #48 (`search_issues` duplicate check, `issue_write` create with the issue-model template, `issue_read` read-back); PR #47 links it with `Closes #48`. Issue creation after refinement and `Closes #<issue>` PR linkage are now documented in `agentic_workflow_fakestore.md` and the agent prompts. Labels, milestone, assignee, end-to-end adoption on a new task and closed-issue backfill remain pending.
 
 **Exit criteria:** every new task starts from an issue, and every delivered agentic feature has a closed issue referencing its commits.
 
@@ -334,7 +334,7 @@ Validated in the simulated cycle unless noted.
 - [ ] Review findings appear as inline PR comments with `file:line` and severity.
 - [ ] Human PR comments are ingested as requirements for the next iteration.
 - [x] Issue search/read/create tooling works: `search_issues` duplicate check, `issue_write` (`create`) and `issue_read` (`get`) verified on issue #48; PR #47 links it with `Closes #48`.
-- [ ] Every new task starts from an issue, and delivered agentic features have backfilled closed issues.
+- [ ] Every new task starts from an issue, and delivered agentic features have backfilled closed issues. The issues-first issue-creation step and `Closes #<issue>` PR linkage are documented in the workflow and agent prompts; adoption on a new task and backfill remain pending.
 - [x] Merge and branch-update tools are denied (`github_merge_pull_request`, `github_update_pull_request_branch`); the PAT has no contents write, secrets, workflows write or administration scopes. PR close, workflow dispatch and deploy re-runs share tools with allowed operations, so they remain prompt-level prohibitions backed by `ask` and human approval (see Section 3).
 
 ---
